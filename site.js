@@ -101,7 +101,7 @@ function render() {
  $('#brGrid').innerHTML = HT.branches.map(b => `<div class="br"><h3>${nm(b)}</h3><p>${lang === 'ar' ? b.aAr : b.aEn}</p><p class="mut">${t('brHours')}</p><div class="br-a"><a class="btn ghost sm" href="${HT.links.map}" target="_blank" rel="noopener">${t('brMap')}</a><a class="btn ghost sm" href="tel:${HT.phone}">${t('brCall')} <bdi dir="ltr">${HT.phoneShow}</bdi></a></div></div>`).join('');
  $('#soc').innerHTML = [['TikTok', HT.links.tiktok], ['Facebook', HT.links.fb], ['Instagram', HT.links.ig], [lang === 'ar' ? 'جروب العملاء' : 'Customer group', HT.links.fbGroup]].map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
  $('#callFoot').href = 'tel:' + HT.phone; $('#callFoot').innerHTML = `<bdi dir="ltr">${HT.phoneShow}</bdi>`;
- $('#fab').href = wa(t('waMsg'));
+ $('#fab').href = wa(t('waMsg')); $('#mwa').href = wa(t('waMsg')); $('#mcall').href = 'tel:' + HT.phone;
  $('#waLine').href = wa(t('waMsg')); $('#waLine').innerHTML = `WhatsApp · <bdi dir="ltr">${HT.phoneShow}</bdi>`;
  form();
  watch(document);
@@ -135,7 +135,7 @@ function form() {
 
 document.addEventListener('click', e => {
  const b = e.target.closest('[data-sv]');
- if (b) { cur = b.dataset.sv; $$('[data-sv]').forEach(x => x.classList.toggle('on', x === b)); panel(); if (innerWidth < 900) $('#svPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+ if (b) { cur = b.dataset.sv; $$('[data-sv]').forEach(x => x.classList.toggle('on', x === b)); panel(); if (innerWidth < 900) { b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); setTimeout(() => $('#svPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); } return; }
  const c = e.target.closest('[data-chip]');
  if (c) { const id = c.dataset.chip; picked.has(id) ? picked.delete(id) : picked.add(id); c.classList.toggle('on'); $('#svErr').hidden = true; return; }
  const bf = e.target.closest('[data-bookfor]');
